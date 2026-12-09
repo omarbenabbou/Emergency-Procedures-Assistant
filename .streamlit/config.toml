@@ -1,0 +1,52 @@
+# "Field manual" theme: warm paper, ink, signal orange, exit-sign green.
+# Locked to one appearance (no [theme.light]/[theme.dark]) so the CSS in app.py matches.
+
+[theme]
+base = "light"
+primaryColor = "#D9381E"            # signal orange-red
+backgroundColor = "#F2ECDF"         # field-manual paper
+secondaryBackgroundColor = "#E8E0CF"
+textColor = "#1A1612"               # ink
+borderColor = "#CBBFA6"
+linkColor = "#B32D17"
+codeBackgroundColor = "#E8E0CF"
+codeTextColor = "#1A1612"
+
+greenColor = "#0E7A4A"              # exit-sign green (answers)
+greenBackgroundColor = "#0E7A4A1F"
+greenTextColor = "#0B5E39"
+orangeColor = "#C98A00"             # caution amber (refusals)
+orangeBackgroundColor = "#F2B7051F"
+orangeTextColor = "#7A5300"
+redColor = "#D9381E"
+redBackgroundColor = "#D9381E1A"
+redTextColor = "#9E2611"
+blueColor = "#2F6F8F"              # neutral notes: ink-blue, not default blue
+blueBackgroundColor = "#1A161210"
+blueTextColor = "#3A3128"
+
+font = "Atkinson Hyperlegible Next:https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap"
+headingFont = "Big Shoulders Display:https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&display=swap"
+codeFont = "Martian Mono:https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600&display=swap"
+headingFontWeights = [900, 800, 800, 700, 700, 700]
+metricValueFontWeight = 700
+
+baseRadius = "2px"
+buttonRadius = "2px"
+showWidgetBorder = true
+showSidebarBorder = false
+
+chartCategoricalColors = ["#D9381E", "#0E7A4A", "#C98A00", "#1A1612", "#7A6E5A", "#2F6F8F"]
+dataframeHeaderBackgroundColor = "#1A1612"
+dataframeHeaderTextColor = "#F2ECDF"
+dataframeBorderColor = "#CBBFA6"
+
+[theme.sidebar]
+backgroundColor = "#1A1612"
+secondaryBackgroundColor = "#2A241D"
+textColor = "#EDE5D3"
+borderColor = "#3D352B"
+primaryColor = "#FF5A36"
+linkColor = "#FF8A6B"
+codeBackgroundColor = "#2A241D"
+codeTextColor = "#EDE5D3"
