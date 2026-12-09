@@ -1,0 +1,11 @@
+{
+  "selected_config": "C: manual + synthetic",
+  "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "query_prefix": "",
+  "max_len_q": 64,
+  "max_len_p": 320,
+  "pooling": "mean",
+  "normalized": true,
+  "abstention_threshold_from_val": 0.495,
+  "smoke_test": false
+}

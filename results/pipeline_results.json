@@ -1,0 +1,365 @@
+{
+  "config": {
+    "retriever": "Dense",
+    "retriever_dir": "models/retriever",
+    "reader": "fine-tuned",
+    "reader_dir": "models/reader",
+    "topk": 3,
+    "max_len": 384,
+    "stride": 128,
+    "max_answer_tokens": 40,
+    "strategy": "combined",
+    "refusal_message": "I couldn't find a reliable answer to this question in the available documents.",
+    "smoke_test": false
+  },
+  "reader_isolation": {
+    "Reader zero-shot": {
+      "threshold": -3.453,
+      "val": {
+        "overall": 0.605,
+        "HasAns F1": 0.55,
+        "HasAns EM": 0.24,
+        "NoAns acc": 0.833
+      },
+      "test": {
+        "overall": 0.802,
+        "HasAns F1": 0.756,
+        "HasAns EM": 0.5,
+        "NoAns acc": 1.0
+      }
+    },
+    "Reader fine-tuned": {
+      "threshold": -5.43,
+      "val": {
+        "overall": 0.752,
+        "HasAns F1": 0.692,
+        "HasAns EM": 0.44,
+        "NoAns acc": 1.0
+      },
+      "test": {
+        "overall": 0.755,
+        "HasAns F1": 0.699,
+        "HasAns EM": 0.423,
+        "NoAns acc": 1.0
+      }
+    }
+  },
+  "pipeline_table": [
+    {
+      "retriever": "BM25",
+      "reader": "zero-shot",
+      "strategy": "none",
+      "val system score": 0.371,
+      "test system score": 0.458,
+      "test answered (answerable)": 1.0,
+      "test F1 when answered": 0.564,
+      "test false-answer rate": 1.0
+    },
+    {
+      "retriever": "BM25",
+      "reader": "zero-shot",
+      "strategy": "retrieval",
+      "val system score": 0.565,
+      "test system score": 0.614,
+      "test answered (answerable)": 0.923,
+      "test F1 when answered": 0.611,
+      "test false-answer rate": 0.167
+    },
+    {
+      "retriever": "BM25",
+      "reader": "zero-shot",
+      "strategy": "margin",
+      "val system score": 0.532,
+      "test system score": 0.641,
+      "test answered (answerable)": 0.962,
+      "test F1 when answered": 0.58,
+      "test false-answer rate": 0.0
+    },
+    {
+      "retriever": "BM25",
+      "reader": "zero-shot",
+      "strategy": "combined",
+      "val system score": 0.565,
+      "test system score": 0.616,
+      "test answered (answerable)": 0.846,
+      "test F1 when answered": 0.624,
+      "test false-answer rate": 0.0
+    },
+    {
+      "retriever": "BM25",
+      "reader": "fine-tuned",
+      "strategy": "none",
+      "val system score": 0.461,
+      "test system score": 0.433,
+      "test answered (answerable)": 1.0,
+      "test F1 when answered": 0.533,
+      "test false-answer rate": 1.0
+    },
+    {
+      "retriever": "BM25",
+      "reader": "fine-tuned",
+      "strategy": "retrieval",
+      "val system score": 0.655,
+      "test system score": 0.524,
+      "test answered (answerable)": 0.923,
+      "test F1 when answered": 0.574,
+      "test false-answer rate": 0.5
+    },
+    {
+      "retriever": "BM25",
+      "reader": "fine-tuned",
+      "strategy": "margin",
+      "val system score": 0.655,
+      "test system score": 0.616,
+      "test answered (answerable)": 0.923,
+      "test F1 when answered": 0.571,
+      "test false-answer rate": 0.0
+    },
+    {
+      "retriever": "BM25",
+      "reader": "fine-tuned",
+      "strategy": "combined",
+      "val system score": 0.655,
+      "test system score": 0.597,
+      "test answered (answerable)": 0.923,
+      "test F1 when answered": 0.546,
+      "test false-answer rate": 0.0
+    },
+    {
+      "retriever": "Dense",
+      "reader": "zero-shot",
+      "strategy": "none",
+      "val system score": 0.392,
+      "test system score": 0.458,
+      "test answered (answerable)": 1.0,
+      "test F1 when answered": 0.563,
+      "test false-answer rate": 1.0
+    },
+    {
+      "retriever": "Dense",
+      "reader": "zero-shot",
+      "strategy": "retrieval",
+      "val system score": 0.481,
+      "test system score": 0.645,
+      "test answered (answerable)": 0.962,
+      "test F1 when answered": 0.586,
+      "test false-answer rate": 0.0
+    },
+    {
+      "retriever": "Dense",
+      "reader": "zero-shot",
+      "strategy": "margin",
+      "val system score": 0.489,
+      "test system score": 0.551,
+      "test answered (answerable)": 1.0,
+      "test F1 when answered": 0.563,
+      "test false-answer rate": 0.5
+    },
+    {
+      "retriever": "Dense",
+      "reader": "zero-shot",
+      "strategy": "combined",
+      "val system score": 0.521,
+      "test system score": 0.645,
+      "test answered (answerable)": 1.0,
+      "test F1 when answered": 0.563,
+      "test false-answer rate": 0.0
+    },
+    {
+      "retriever": "Dense",
+      "reader": "fine-tuned",
+      "strategy": "none",
+      "val system score": 0.512,
+      "test system score": 0.521,
+      "test answered (answerable)": 1.0,
+      "test F1 when answered": 0.641,
+      "test false-answer rate": 1.0
+    },
+    {
+      "retriever": "Dense",
+      "reader": "fine-tuned",
+      "strategy": "retrieval",
+      "val system score": 0.577,
+      "test system score": 0.646,
+      "test answered (answerable)": 1.0,
+      "test F1 when answered": 0.641,
+      "test false-answer rate": 0.333
+    },
+    {
+      "retriever": "Dense",
+      "reader": "fine-tuned",
+      "strategy": "margin",
+      "val system score": 0.695,
+      "test system score": 0.632,
+      "test answered (answerable)": 0.769,
+      "test F1 when answered": 0.711,
+      "test false-answer rate": 0.0
+    },
+    {
+      "retriever": "Dense",
+      "reader": "fine-tuned",
+      "strategy": "combined",
+      "val system score": 0.695,
+      "test system score": 0.646,
+      "test answered (answerable)": 0.846,
+      "test F1 when answered": 0.667,
+      "test false-answer rate": 0.0
+    }
+  ],
+  "cv_table": [
+    {
+      "retriever": "BM25",
+      "reader": "zero-shot",
+      "strategy": "none",
+      "CV system score (val+test)": 0.415,
+      "std over reps": 0.0
+    },
+    {
+      "retriever": "BM25",
+      "reader": "zero-shot",
+      "strategy": "retrieval",
+      "CV system score (val+test)": 0.575,
+      "std over reps": 0.004
+    },
+    {
+      "retriever": "BM25",
+      "reader": "zero-shot",
+      "strategy": "margin",
+      "CV system score (val+test)": 0.587,
+      "std over reps": 0.0
+    },
+    {
+      "retriever": "BM25",
+      "reader": "zero-shot",
+      "strategy": "combined",
+      "CV system score (val+test)": 0.58,
+      "std over reps": 0.004
+    },
+    {
+      "retriever": "BM25",
+      "reader": "fine-tuned",
+      "strategy": "none",
+      "CV system score (val+test)": 0.447,
+      "std over reps": 0.0
+    },
+    {
+      "retriever": "BM25",
+      "reader": "fine-tuned",
+      "strategy": "retrieval",
+      "CV system score (val+test)": 0.588,
+      "std over reps": 0.016
+    },
+    {
+      "retriever": "BM25",
+      "reader": "fine-tuned",
+      "strategy": "margin",
+      "CV system score (val+test)": 0.632,
+      "std over reps": 0.009
+    },
+    {
+      "retriever": "BM25",
+      "reader": "fine-tuned",
+      "strategy": "combined",
+      "CV system score (val+test)": 0.617,
+      "std over reps": 0.011
+    },
+    {
+      "retriever": "Dense",
+      "reader": "zero-shot",
+      "strategy": "none",
+      "CV system score (val+test)": 0.425,
+      "std over reps": 0.0
+    },
+    {
+      "retriever": "Dense",
+      "reader": "zero-shot",
+      "strategy": "retrieval",
+      "CV system score (val+test)": 0.555,
+      "std over reps": 0.013
+    },
+    {
+      "retriever": "Dense",
+      "reader": "zero-shot",
+      "strategy": "margin",
+      "CV system score (val+test)": 0.493,
+      "std over reps": 0.015
+    },
+    {
+      "retriever": "Dense",
+      "reader": "zero-shot",
+      "strategy": "combined",
+      "CV system score (val+test)": 0.544,
+      "std over reps": 0.015
+    },
+    {
+      "retriever": "Dense",
+      "reader": "fine-tuned",
+      "strategy": "none",
+      "CV system score (val+test)": 0.517,
+      "std over reps": 0.0
+    },
+    {
+      "retriever": "Dense",
+      "reader": "fine-tuned",
+      "strategy": "retrieval",
+      "CV system score (val+test)": 0.607,
+      "std over reps": 0.015
+    },
+    {
+      "retriever": "Dense",
+      "reader": "fine-tuned",
+      "strategy": "margin",
+      "CV system score (val+test)": 0.62,
+      "std over reps": 0.017
+    },
+    {
+      "retriever": "Dense",
+      "reader": "fine-tuned",
+      "strategy": "combined",
+      "CV system score (val+test)": 0.66,
+      "std over reps": 0.015
+    }
+  ],
+  "final_test": {
+    "final system (val-fit parameters)": {
+      "system score": 0.646,
+      "answered (answerable)": 0.846,
+      "F1 when answered": 0.667,
+      "false-answer rate": 0.0
+    },
+    "no abstention (always answer)": {
+      "system score": 0.521,
+      "answered (answerable)": 1.0,
+      "F1 when answered": 0.641,
+      "false-answer rate": 1.0
+    }
+  },
+  "reader_history": [
+    {
+      "epoch": 0,
+      "loss": null,
+      "val_overall": 0.6049702561162663
+    },
+    {
+      "epoch": 1,
+      "loss": 1.6607472186996823,
+      "val_overall": 0.7518327547814215
+    },
+    {
+      "epoch": 2,
+      "loss": 1.0455852548281352,
+      "val_overall": 0.7428696748505996
+    },
+    {
+      "epoch": 3,
+      "loss": 0.8505934760684059,
+      "val_overall": 0.7476433957533528
+    },
+    {
+      "epoch": 4,
+      "loss": 0.7205925001984551,
+      "val_overall": 0.7476433957533528
+    }
+  ],
+  "reader_best_epoch": 1
+}

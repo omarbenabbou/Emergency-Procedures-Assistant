@@ -1,0 +1,272 @@
+{
+  "config": {
+    "MODEL_NAME": "sentence-transformers/all-MiniLM-L6-v2",
+    "EPOCHS": 5,
+    "BATCH_SIZE": 16,
+    "LR": 2e-05,
+    "TEMPERATURE": 0.05,
+    "SYMMETRIC": true,
+    "MAX_LEN_P": 320,
+    "SEEDS": [
+      42
+    ],
+    "SMOKE_TEST": false
+  },
+  "selected": "C: manual + synthetic",
+  "table": [
+    {
+      "System": "BM25 (baseline)",
+      "val R@1": 0.68,
+      "val MRR": 0.773,
+      "test R@1": 0.577,
+      "test R@3": 0.885,
+      "test R@5": 1.0,
+      "test MRR": 0.743,
+      "AUROC test": 0.955,
+      "bal.acc test": 0.878,
+      "epoch": "-"
+    },
+    {
+      "System": "Pretrained (zero-shot)",
+      "val R@1": 0.64,
+      "val MRR": 0.735,
+      "test R@1": 0.692,
+      "test R@3": 0.962,
+      "test R@5": 1.0,
+      "test MRR": 0.83,
+      "AUROC test": 0.942,
+      "bal.acc test": 0.75,
+      "epoch": 0
+    },
+    {
+      "System": "A: synthetic only",
+      "val R@1": 0.64,
+      "val MRR": 0.735,
+      "test R@1": 0.692,
+      "test R@3": 0.962,
+      "test R@5": 1.0,
+      "test MRR": 0.83,
+      "AUROC test": 0.942,
+      "bal.acc test": 0.75,
+      "epoch": 0
+    },
+    {
+      "System": "B: manual only",
+      "val R@1": 0.68,
+      "val MRR": 0.762,
+      "test R@1": 0.654,
+      "test R@3": 0.962,
+      "test R@5": 1.0,
+      "test MRR": 0.792,
+      "AUROC test": 1.0,
+      "bal.acc test": 0.981,
+      "epoch": 3
+    },
+    {
+      "System": "C: manual + synthetic",
+      "val R@1": 0.72,
+      "val MRR": 0.799,
+      "test R@1": 0.615,
+      "test R@3": 1.0,
+      "test R@5": 1.0,
+      "test MRR": 0.788,
+      "AUROC test": 1.0,
+      "bal.acc test": 0.808,
+      "epoch": 4
+    },
+    {
+      "System": "D: C + hard negatives",
+      "val R@1": 0.72,
+      "val MRR": 0.799,
+      "test R@1": 0.615,
+      "test R@3": 0.962,
+      "test R@5": 1.0,
+      "test MRR": 0.777,
+      "AUROC test": 1.0,
+      "bal.acc test": 0.827,
+      "epoch": 5
+    }
+  ],
+  "per_run": {
+    "Pretrained (zero-shot)": [
+      {
+        "train": {
+          "Recall@1": 0.667,
+          "Recall@3": 0.889,
+          "Recall@5": 0.903,
+          "Recall@10": 0.972,
+          "MRR": 0.784,
+          "n": 72
+        },
+        "val": {
+          "Recall@1": 0.64,
+          "Recall@3": 0.8,
+          "Recall@5": 0.92,
+          "Recall@10": 0.92,
+          "MRR": 0.735,
+          "n": 25
+        },
+        "test": {
+          "Recall@1": 0.692,
+          "Recall@3": 0.962,
+          "Recall@5": 1.0,
+          "Recall@10": 1.0,
+          "MRR": 0.83,
+          "n": 26
+        },
+        "abstention": {
+          "AUROC_val": 0.74,
+          "AUROC_test": 0.942,
+          "AUROC_val+test": 0.848,
+          "threshold_from_val": 0.601,
+          "balanced_acc_val": 0.74,
+          "balanced_acc_test": 0.75
+        }
+      }
+    ],
+    "A: synthetic only": [
+      {
+        "train": {
+          "Recall@1": 0.667,
+          "Recall@3": 0.889,
+          "Recall@5": 0.903,
+          "Recall@10": 0.972,
+          "MRR": 0.784,
+          "n": 72
+        },
+        "val": {
+          "Recall@1": 0.64,
+          "Recall@3": 0.8,
+          "Recall@5": 0.92,
+          "Recall@10": 0.92,
+          "MRR": 0.735,
+          "n": 25
+        },
+        "test": {
+          "Recall@1": 0.692,
+          "Recall@3": 0.962,
+          "Recall@5": 1.0,
+          "Recall@10": 1.0,
+          "MRR": 0.83,
+          "n": 26
+        },
+        "abstention": {
+          "AUROC_val": 0.74,
+          "AUROC_test": 0.942,
+          "AUROC_val+test": 0.848,
+          "threshold_from_val": 0.601,
+          "balanced_acc_val": 0.74,
+          "balanced_acc_test": 0.75
+        }
+      }
+    ],
+    "B: manual only": [
+      {
+        "train": {
+          "Recall@1": 0.819,
+          "Recall@3": 0.958,
+          "Recall@5": 0.972,
+          "Recall@10": 1.0,
+          "MRR": 0.892,
+          "n": 72
+        },
+        "val": {
+          "Recall@1": 0.68,
+          "Recall@3": 0.8,
+          "Recall@5": 0.92,
+          "Recall@10": 0.92,
+          "MRR": 0.762,
+          "n": 25
+        },
+        "test": {
+          "Recall@1": 0.654,
+          "Recall@3": 0.962,
+          "Recall@5": 1.0,
+          "Recall@10": 1.0,
+          "MRR": 0.792,
+          "n": 26
+        },
+        "abstention": {
+          "AUROC_val": 0.853,
+          "AUROC_test": 1.0,
+          "AUROC_val+test": 0.928,
+          "threshold_from_val": 0.445,
+          "balanced_acc_val": 0.813,
+          "balanced_acc_test": 0.981
+        }
+      }
+    ],
+    "C: manual + synthetic": [
+      {
+        "train": {
+          "Recall@1": 0.847,
+          "Recall@3": 0.986,
+          "Recall@5": 0.986,
+          "Recall@10": 1.0,
+          "MRR": 0.916,
+          "n": 72
+        },
+        "val": {
+          "Recall@1": 0.72,
+          "Recall@3": 0.88,
+          "Recall@5": 0.88,
+          "Recall@10": 0.92,
+          "MRR": 0.799,
+          "n": 25
+        },
+        "test": {
+          "Recall@1": 0.615,
+          "Recall@3": 1.0,
+          "Recall@5": 1.0,
+          "Recall@10": 1.0,
+          "MRR": 0.788,
+          "n": 26
+        },
+        "abstention": {
+          "AUROC_val": 0.847,
+          "AUROC_test": 1.0,
+          "AUROC_val+test": 0.936,
+          "threshold_from_val": 0.495,
+          "balanced_acc_val": 0.82,
+          "balanced_acc_test": 0.808
+        }
+      }
+    ],
+    "D: C + hard negatives": [
+      {
+        "train": {
+          "Recall@1": 0.917,
+          "Recall@3": 1.0,
+          "Recall@5": 1.0,
+          "Recall@10": 1.0,
+          "MRR": 0.958,
+          "n": 72
+        },
+        "val": {
+          "Recall@1": 0.72,
+          "Recall@3": 0.88,
+          "Recall@5": 0.88,
+          "Recall@10": 0.92,
+          "MRR": 0.799,
+          "n": 25
+        },
+        "test": {
+          "Recall@1": 0.615,
+          "Recall@3": 0.962,
+          "Recall@5": 1.0,
+          "Recall@10": 1.0,
+          "MRR": 0.777,
+          "n": 26
+        },
+        "abstention": {
+          "AUROC_val": 0.853,
+          "AUROC_test": 1.0,
+          "AUROC_val+test": 0.941,
+          "threshold_from_val": 0.48,
+          "balanced_acc_val": 0.82,
+          "balanced_acc_test": 0.827
+        }
+      }
+    ]
+  }
+}

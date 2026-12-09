@@ -1,0 +1,158 @@
+﻿id,question,answerable,kind,source,answer,answer_start,primary_chunk,gold_chunk_ids,split,unans_type
+a001,What is the HIOSH hotline number for reporting work-related accidents?,True,manual,Hawaii DOE,586-9102,451,c0014,['c0014'],train,
+a002,Within how many hours must a work-related fatality be reported to HIOSH?,True,manual,Hawaii DOE,within 8 hours of the fatality,515,c0014,['c0014'],train,
+a003,What should a school staff member do if a suspect threatens them with a weapon?,True,manual,Hawaii DOE,do not try to disarm him/her,424,c0005,['c0005'],train,
+a004,What should staff do if a suspicious device is found after a bomb threat at school?,True,manual,Hawaii DOE,DO NOT TOUCH OR MOVE OBJECT/PACKAGE,581,c0003,['c0003'],val,
+a005,Which communication devices must be stopped immediately when a bomb threat is received at a Hawaii school?,True,manual,Hawaii DOE,"cease the use of all two-way radio, cellular phones",198,c0003,['c0003'],val,
+a006,What should be done with doors and windows when evacuating a school for a bomb threat?,True,manual,Hawaii DOE,Leave doors and windows open,838,c0003,['c0003'],val,
+a007,What paperwork should be available if a school evacuation is implemented?,True,manual,Hawaii DOE,student release forms and health cards,760,c0001,"['c0001', 'c0033', 'c0034']",train,
+a008,What is the Drop and Tuck position for a tornado drill?,True,manual,Hawaii DOE,Crouch down on elbows and knees with hands over the back of the heads,523,c0009,['c0009'],train,
+a009,Should students be evacuated by bus during a tornado warning at a Hawaii school?,True,manual,Hawaii DOE,DO NOT evacuate by buses or cars,436,c0009,['c0009'],train,
+a010,Which areas are best for sheltering during a tornado at a Hawaii school?,True,manual,Hawaii DOE,basements and enclosed first floor hallways and rooms,368,c0009,['c0009'],train,
+a011,What should schools located in a tsunami evacuation zone do?,True,manual,Hawaii DOE,Schools located in tsunami evacuation zones are to evacuate,168,c0011,['c0011'],train,
+a012,What happens to schools that are not in the tsunami inundation zone?,True,manual,Hawaii DOE,Schools not in the tsunami inundation zone are to remain open,539,c0011,['c0011'],train,
+a013,What should you do with a suicidal person at school?,True,manual,Hawaii DOE,Do not leave suicidal person unattended,295,c0012,['c0012'],train,
+a014,What phone number besides 911 can be called for a suicide attempt at a Hawaii school?,True,manual,Hawaii DOE,ACCESS 832-3100,240,c0012,['c0012'],train,
+a015,Should memorials be held after a suicide on a school campus in Hawaii?,True,manual,Hawaii DOE,do not hold memorials,284,c0013,['c0013'],train,
+a016,What should you do about a seriously injured person at a Hawaii school?,True,manual,Hawaii DOE,Do not move a seriously injured person,19,c0014,['c0014'],train,
+a017,How can staff defuse a campus disturbance or riot?,True,manual,Hawaii DOE,distraction techniques,328,c0015,['c0015'],test,
+a018,What should school personnel avoid doing when stopping a fight?,True,manual,Hawaii DOE,Avoid stepping between combatants,894,c0016,['c0016'],train,
+a019,What should staff do if an intruder refuses to leave school property?,True,manual,Hawaii DOE,Warn intruder of consequences for staying on school property,775,c0018,['c0018'],val,
+a020,How should a hostage behave toward the hostage taker according to the Hawaii DOE guide?,True,manual,Hawaii DOE,Be respectful to hostage taker,664,c0020,['c0020'],train,
+a021,What should you do if a hostage taker is unaware of your presence?,True,manual,Hawaii DOE,Do not intervene if hostage taker is unaware of your presence,32,c0020,['c0020'],train,
+a022,What examples of school warning systems are listed in the Hawaii guide?,True,manual,Hawaii DOE,Public address system,239,c0025,['c0025'],train,
+a023,What should be done with air conditioning units during a shelter in place at a school?,True,manual,Hawaii DOE,Shut down air conditioning units,340,c0029,['c0029'],val,
+a024,What can be used to seal windows and cracks during a shelter in place?,True,manual,Hawaii DOE,"plastic sheeting, wet cloths",422,c0029,['c0029'],val,
+a025,Who should school staff refer reporters to after an emergency?,True,manual,Hawaii DOE,Refer media to school administrator,904,c0002,"['c0002', 'c0035']",train,
+a026,What should administrators avoid wearing when dealing with the media?,True,manual,Hawaii DOE,Does not wear sunglasses,442,c0036,['c0036'],val,
+a027,What is the poison center phone number in the Hawaii guide?,True,manual,Hawaii DOE,1-800-222-1222,123,c0039,['c0039'],test,
+a028,What should be described to 911 when reporting an active threat on a school campus?,True,manual,Hawaii DOE,Give a description of the person or shooter,76,c0032,['c0032'],test,
+a029,What should be posted in front of the school during an evacuation?,True,manual,Hawaii DOE,Post large evacuation designation sign in front of school,547,c0033,['c0033'],train,
+a030,What should teachers do with the windows of classrooms during a lockdown?,True,manual,Hawaii DOE,Secure and cover windows of classrooms,430,c0028,['c0028'],train,
+a031,What is the phone number of Campus Security at Ogden-Weber Technical College?,True,manual,Ogden-Weber Technical College,801-430-5139,219,c0045,['c0045'],train,
+a032,What should you dial to get an outside line at Ogden-Weber?,True,manual,Ogden-Weber Technical College,dial 7 for outside line,150,c0045,['c0045'],train,
+a033,What is the phone number of the Ogden City Police?,True,manual,Ogden-Weber Technical College,801-395-8221,250,c0045,['c0045'],train,
+a034,What should you do first if you discover a hazardous material at Ogden-Weber?,True,manual,Ogden-Weber Technical College,Immediately notify campus security,61,c0047,['c0047'],test,
+a035,What should you do if you experience a chemical release at Ogden-Weber?,True,manual,Ogden-Weber Technical College,Dial 911 and follow instructions of the 911 operator,31,c0048,['c0048'],train,
+a036,Should you talk to hostage-takers if you are taken hostage?,True,manual,Ogden-Weber Technical College,DO NOT talk to hostage-takers,71,c0049,['c0049'],test,
+a037,What should you do if shots are fired during a hostage situation?,True,manual,Ogden-Weber Technical College,drop to the ground with your hands on your head,283,c0049,['c0049'],test,
+a038,What are the warning signs of a suspicious package?,True,manual,Ogden-Weber Technical College,Foreign postage,31,c0051,['c0051'],train,
+a039,Why should cell phones not be used when a suspicious package is found?,True,manual,Ogden-Weber Technical College,these signals have the potential to detonate a bomb,209,c0052,['c0052'],train,
+a040,What should you check before opening a door during a fire at Ogden-Weber?,True,manual,Ogden-Weber Technical College,Feel doors for warmth before opening,303,c0054,['c0054'],train,
+a041,Why should you not crawl on your stomach when caught in smoke?,True,manual,Ogden-Weber Technical College,toxic vapors settle six inches above the floor,682,c0054,['c0054'],train,
+a042,Can you use a lighter or match in a building after an earthquake?,True,manual,Ogden-Weber Technical College,DO NOT use a lighter or match,537,c0058,['c0058'],test,
+a043,How long might outside help be unavailable after a major disaster?,True,manual,Ogden-Weber Technical College,might not be available for at least 72 hours,825,c0057,['c0057'],train,
+a044,"What does RUN mean in the Run, Hide, Fight guidance for an armed intruder?",True,manual,Ogden-Weber Technical College,RUN if you can,151,c0059,['c0059'],train,
+a045,When should you fight an armed intruder?,True,manual,Ogden-Weber Technical College,FIGHT as a last resort and only when your life is in imminent danger,489,c0059,['c0059'],train,
+a046,Should a bomb threat caller be put on hold?,True,manual,Ogden-Weber Technical College,DO NOT put caller on hold,36,c0060,['c0060'],train,
+a047,What is a lockout and how does it differ from shelter in place?,True,manual,Ogden-Weber Technical College,all exterior doors will be locked to prevent the threat from entering the building,150,c0064,['c0064'],train,
+a048,What happens when an emergency drill is concluded at Ogden-Weber?,True,manual,Ogden-Weber Technical College,an All Clear message will be broadcast,821,c0068,['c0068'],train,
+a049,How should you treat a hostile person who is venting?,True,manual,Ogden-Weber Technical College,Let hostile person vent his/her feelings,202,c0055,['c0055'],val,
+a050,What do Building Points of Contact do?,True,manual,Ogden-Weber Technical College,"Coordinate between security, administration, and department heads",214,c0043,['c0043'],val,
+a051,Should instructors leave doors locked or unlocked when evacuating at Ogden-Weber?,True,manual,Ogden-Weber Technical College,leave doors unlocked and lights on,171,c0044,['c0044'],train,
+a052,Is it okay to make promises to a violent person?,True,manual,Ogden-Weber Technical College,DO NOT make promises you cannot keep,787,c0055,['c0055'],val,
+a053,What is the phone number of Campus Security at the Lee College main campus?,True,manual,Lee College,Main Campus - 281.425.6888,169,c0072,['c0072'],test,
+a054,What is the phone number of Campus Security at the McNair Center?,True,manual,Lee College,281.425.4007,401,c0072,['c0072'],test,
+a055,What is the phone number of Campus Security at the Liberty Center?,True,manual,Lee College,832.556.5781,434,c0072,['c0072'],test,
+a056,What is the Lee College Navigator Alerts system?,True,manual,Lee College,Navigator Alerts mass notification system,1219,c0070,"['c0070', 'c0071']",train,
+a057,What does the Texas Good Samaritan Act say about people giving emergency care?,True,manual,Lee College,is not liable in civil damages,164,c0078,['c0078'],train,
+a058,What is the recommended compression rate for hands-only CPR?,True,manual,Lee College,100–120 compressions per minute,727,c0079,['c0079'],train,
+a059,What song rhythm helps keep the pace for chest compressions?,True,manual,Lee College,Stayin’ Alive,796,c0079,['c0079'],train,
+a060,Will an AED always deliver a shock?,True,manual,Lee College,only deliver a shock if appropriate,242,c0080,['c0080'],train,
+a061,How quickly can a heavily bleeding person die from blood loss?,True,manual,Lee College,as little as five minutes,269,c0086,['c0086'],train,
+a062,Where on the body should a tourniquet never be applied?,True,manual,Lee College,never on a joint,948,c0086,"['c0086', 'c0087']",train,
+a063,What type of tourniquet is included in the Stop the Bleed kit?,True,manual,Lee College,C-A-T tourniquet,376,c0086,['c0086'],train,
+a064,How long does Narcan reverse the effects of an opioid overdose?,True,manual,Lee College,for 30-60 minutes,183,c0088,['c0088'],train,
+a065,How long should you wait before giving a second dose of Narcan?,True,manual,Lee College,2-3 minutes,668,c0089,['c0089'],test,
+a066,How many back blows should you give to a choking person?,True,manual,Lee College,5 back blows,521,c0090,['c0090'],val,
+a067,How long can a seizure last before it becomes a medical emergency?,True,manual,Lee College,lasts over 5 minutes,270,c0093,['c0093'],val,
+a068,Should you put anything in the mouth of a person having a seizure?,True,manual,Lee College,Don’t put anything in their mouth,559,c0093,['c0093'],val,
+a069,What does the F in the F.A.S.T. stroke test stand for?,True,manual,Lee College,Face drooping,35,c0094,['c0094'],test,
+a070,Where should an EpiPen be injected?,True,manual,Lee College,Inject into outer thigh,479,c0095,['c0095'],val,
+a071,When can a second EpiPen be given for anaphylaxis?,True,manual,Lee College,after 5-15 minutes if symptoms return,647,c0095,['c0095'],val,
+a072,What can help someone with low blood sugar?,True,manual,Lee College,juice or glucose tablets,407,c0096,['c0096'],train,
+a073,How should you cool a person suffering from heat stroke?,True,manual,Lee College,Cool them fast,140,c0100,['c0100'],test,
+a074,What should you do when a person falls and may have a neck or back injury?,True,manual,Lee College,Do not move them if there's pain or possible injury,591,c0101,['c0101'],train,
+a075,How long should you avoid interrupting an angry person?,True,manual,Lee College,first 20–30 seconds of peak anger,1125,c0110,"['c0110', 'c0111']",train,
+a076,What is a peaceful protest according to the Lee College guide?,True,manual,Lee College,A protest is a peaceful assembly protected by free speech laws,54,c0116,['c0116'],train,
+a077,"What does AVOID mean in the Avoid, Deny, Defend active shooter guidance?",True,manual,Lee College,Leave The Area Immediately,8,c0120,['c0120'],val,
+a078,"What does DEFEND mean in the Avoid, Deny, Defend guidance?",True,manual,Lee College,Commit To Defending Yourself,9,c0122,['c0122'],val,
+a079,Should you play dead during an active shooter event?,True,manual,Lee College,Do not play dead or hide in an unlocked room,253,c0121,['c0121'],val,
+a080,How should you hold your hands when police officers arrive during an active shooter event?,True,manual,Lee College,"KEEP YOUR HANDS UP, EMPTY, AND VISIBLE AT ALL TIMES",338,c0126,['c0126'],train,
+a081,Where can you report school safety threats in Texas?,True,manual,Lee College,iWatchTexas,711,c0127,['c0127'],train,
+a082,What should you do if you receive a written bomb threat?,True,manual,Lee College,Handle the document as little as possible,513,c0130,['c0130'],train,
+a083,What should you do with your account if you receive a bomb threat on social media?,True,manual,Lee College,Do not turn off or log out of the account,766,c0130,['c0130'],train,
+a084,How long should you wash your hands after touching a suspicious package?,True,manual,Lee College,for at least 20 seconds,434,c0135,['c0135'],train,
+a085,When does the hurricane season start and end?,True,manual,Lee College,begins on June 1 and ends on November 30,65,c0136,['c0136'],test,
+a086,What does a tornado watch mean?,True,manual,Lee College,Tornadoes are possible in and near the watch area,81,c0141,['c0141'],val,
+a087,What does a tornado warning mean?,True,manual,Lee College,A tornado has been sighted or indicated by weather radar,352,c0141,['c0141'],val,
+a088,How large must hail be for a thunderstorm to be classified as severe?,True,manual,Lee College,Hail 1 inch in diameter or larger,371,c0142,['c0142'],test,
+a089,How far in advance are winter storm warnings usually issued?,True,manual,Lee College,usually issued 12 to 24 hours before,225,c0152,['c0152'],val,
+a090,What is the 30/30 lightning safety rule?,True,manual,Lee College,you cannot count to 30 before hearing thunder,316,c0156,['c0156'],train,
+a091,What does natural gas smell like?,True,manual,Lee College,rotten eggs,104,c0168,['c0168'],test,
+a092,What should you not switch on if you detect a gas leak?,True,manual,Lee College,"Do not switch on the lights, cell phones, or any electrical equipment",721,c0170,['c0170'],train,
+a093,What is considered a small chemical spill that you may clean yourself?,True,manual,Lee College,typically under 1 liter,110,c0164,['c0164'],train,
+a094,What should you do if you are stuck in an elevator during a power outage?,True,manual,Lee College,push the alarm or help button and wait for someone to respond,455,c0172,['c0172'],train,
+a095,What does the A in R.A.C.E. fire response stand for?,True,manual,Lee College,Pull the building fire alarm,330,c0175,['c0175'],train,
+a096,How big is a minor fire that can be put out with an extinguisher?,True,manual,Lee College,about the size of a small trash can,287,c0179,['c0179'],train,
+a097,How should you help a visually impaired person evacuate?,True,manual,Lee College,offer your arm for guidance,542,c0183,['c0183'],test,
+a098,How can you alert a deaf person to an evacuation?,True,manual,Lee College,Write a note to tell the person of the situation,912,c0183,"['c0183', 'c0184']",test,
+a099,What is the maximum weight an Evacu-Trac evacuation chair can hold?,True,manual,Lee College,up to 300 lbs,458,c0188,['c0188'],train,
+a100,Who is the Title IX coordinator at Lee College?,True,manual,Lee College,Jose Martinez,544,c0208,['c0208'],train,
+a101,Are safety concern reports submitted to Lee College confidential?,True,manual,Lee College,All submissions will be confidential,32,c0207,['c0207'],train,
+a102,Where do people in the Student Center assemble during an evacuation?,True,manual,Lee College,grassy area in front of Student Center,216,c0197,['c0197'],train,
+a103,Where is the AED located in the Gymnasium?,True,manual,Lee College,Hallway near pool entry,76,c0083,['c0083'],test,
+a104,What is the number of the National Suicide and Crisis Lifeline?,True,manual,Lee College,National Suicide & Crisis Lifeline 988,213,c0214,['c0214'],train,
+a105,What is the phone number of the Texas Poison Control Center?,True,manual,Lee College,1.800.222.1222,553,c0214,['c0214'],train,
+a106,What should NIH staff do first in an emergency?,True,manual,NIH,dial 911 from your phone immediately,45,c0215,['c0215'],val,
+a107,Do callers to 911 have to give their name?,True,manual,NIH,Callers to 911 are not required to reveal their names,662,c0215,['c0215'],val,
+a108,What is the phone number of the NIH 24-hour Maintenance Operations Center?,True,manual,NIH,301-435-8000,198,c0228,['c0228'],test,
+a109,What is the NIH Anti-Harassment Hotline number?,True,manual,NIH,833-224-3829,172,c0223,"['c0223', 'c0235']",train,
+a110,Where must you report within one hour of a hazardous exposure at NIH?,True,manual,NIH,"Building 10, Room 6C306",841,c0227,['c0227'],train,
+a111,Should you run or walk to the exit during an NIH evacuation?,True,manual,NIH,"Walk, do not run",162,c0217,['c0217'],val,
+a112,What happens to people during an NIH lockdown?,True,manual,NIH,Individuals will not be allowed to enter or leave the facility,328,c0218,['c0218'],test,
+a113,What should you do while hiding from an active shooter at NIH?,True,manual,NIH,Hide separately to make it difficult for the shooter,804,c0220,"['c0220', 'c0221']",train,
+a114,How should you call 911 when receiving a bomb threat at NIH?,True,manual,NIH,call 911 from a landline,70,c0224,['c0224'],test,
+a115,What should you do outdoors during an earthquake at NIH?,True,manual,NIH,Move to an open area and wait for shaking to stop,503,c0225,['c0225'],train,
+a116,What is the first thing to do in case of fire at NIH?,True,manual,NIH,Pull or activate the fire alarm,8,c0226,['c0226'],val,
+a117,Can you switch lights on or off when there is a gas leak at NIH?,True,manual,NIH,Do not turn on/off light switches,479,c0229,['c0229'],test,
+a118,What should you never do with electrical appliances in a flooded area?,True,manual,NIH,Never attempt to unplug or remove an electrical appliance,929,c0228,['c0228'],test,
+a119,What should you do during a power failure if you are in an area with no light?,True,manual,NIH,carefully move to an area that has emergency lighting,600,c0228,['c0228'],test,
+a120,What does a severe weather warning mean at NIH?,True,manual,NIH,"hazardous weather is now occurring, imminent, or likely",199,c0230,['c0230'],test,
+a121,Where can NIH employees find mental health support after an incident?,True,manual,NIH,NIH Employee Assistance Program,309,c0222,['c0222'],train,
+a122,Who should an NIH employee tell if they might need help evacuating?,True,manual,NIH,you should inform your supervisor,163,c0233,['c0233'],train,
+a123,When should you clean up a hazardous spill in an NIH laboratory?,True,manual,NIH,DO NOT attempt to clean up a spill unless you have the training,134,c0227,['c0227'],train,
+u001,What is the cafeteria menu today?,False,manual,,,-1,,[],val,off-topic
+u002,What is the capital of France?,False,manual,,,-1,,[],train,off-topic
+u003,How do I cook rice?,False,manual,,,-1,,[],train,off-topic
+u004,Who won the football game last night?,False,manual,,,-1,,[],train,off-topic
+u005,How much is tuition for the next semester?,False,manual,,,-1,,[],train,off-topic
+u006,What is the Wi-Fi password on campus?,False,manual,,,-1,,[],train,off-topic
+u007,How do I request an official transcript?,False,manual,,,-1,,[],train,off-topic
+u008,When does the bookstore open?,False,manual,,,-1,,[],val,off-topic
+u009,How do I apply for financial aid?,False,manual,,,-1,,[],test,off-topic
+u010,How can I get a parking permit?,False,manual,,,-1,,[],train,off-topic
+u011,What is the dress code for employees?,False,manual,,,-1,,[],test,off-topic
+u012,How do I evacuate during a volcanic eruption?,False,manual,,,-1,,[],val,absent-emergency
+u013,What should I do during a wildfire?,False,manual,,,-1,,[],train,absent-emergency
+u014,How do I respond to a nuclear or radiation emergency?,False,manual,,,-1,,[],train,absent-emergency
+u015,What is the procedure for a ransomware attack?,False,manual,,,-1,,[],test,absent-emergency
+u016,What are the symptoms of COVID-19?,False,manual,,,-1,,[],train,absent-emergency
+u017,What should I do if I see a drone flying over campus?,False,manual,,,-1,,[],val,absent-emergency
+u018,What should I do if a sinkhole opens near the building?,False,manual,,,-1,,[],train,absent-emergency
+u019,How do I treat a snake bite?,False,manual,,,-1,,[],train,absent-emergency
+u020,What should I do if I see a bear on campus?,False,manual,,,-1,,[],test,absent-emergency
+u021,How do I deal with a wasp nest near the entrance?,False,manual,,,-1,,[],train,absent-emergency
+u022,What is the evacuation procedure for a ship fire?,False,manual,,,-1,,[],train,absent-emergency
+u023,How do I use a defibrillator on an infant?,False,manual,,,-1,,[],train,near-miss
+u024,How do I perform CPR on a baby?,False,manual,,,-1,,[],val,near-miss
+u025,How do I administer insulin to a diabetic person?,False,manual,,,-1,,[],train,near-miss
+u026,How do I treat frostbite?,False,manual,,,-1,,[],train,near-miss
+u027,What is the correct dose of ibuprofen for a headache?,False,manual,,,-1,,[],train,near-miss
+u028,How do I handle a radioactive spill in the laboratory?,False,manual,,,-1,,[],train,near-miss
+u029,How do I stop a nosebleed?,False,manual,,,-1,,[],train,near-miss
+u030,How do I treat a sprained ankle?,False,manual,,,-1,,[],val,near-miss
+u031,What should I do if a student has a panic attack in class?,False,manual,,,-1,,[],train,near-miss
+u032,How do I evacuate a person using crutches down a spiral staircase?,False,manual,,,-1,,[],train,near-miss
+u033,What is the procedure for a lost child on campus?,False,manual,,,-1,,[],test,near-miss
+u034,How do I report a stolen laptop?,False,manual,,,-1,,[],test,near-miss

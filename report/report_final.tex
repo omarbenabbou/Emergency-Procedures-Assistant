@@ -1,0 +1,473 @@
+% =====================================================================
+%  Emergency Procedures Assistant -- Technical Report (Mini Project 3)
+%  Compile:  pdflatex report.tex  (run twice for references)
+%  Figures are read from figures/ (copied from results/figures/).
+%  Every number comes from notebooks 01-05 and results/*.json of the final run.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc]{mathpazo}
+\linespread{1.04}
+\usepackage[a4paper,margin=2.1cm,top=2.0cm,bottom=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---------- colours ----------
+\definecolor{accent}{HTML}{1B64BE}
+\definecolor{seriesA}{HTML}{257DE0}
+\definecolor{seriesB}{HTML}{F47230}
+\definecolor{boxgray}{HTML}{F3F5F8}
+\definecolor{linegray}{HTML}{9AA3AE}
+\definecolor{okgreen}{HTML}{1E7B34}
+\definecolor{refusered}{HTML}{B3261E}
+
+% ---------- layout ----------
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.0ex plus .3ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{0.8ex plus .2ex}{0.3ex}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=1.3em}
+\captionsetup{font=small,labelfont={bf,color=accent},skip=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\textfloatsep}{8pt plus 2pt}
+\setlength{\floatsep}{7pt plus 2pt}
+\setlength{\intextsep}{7pt plus 2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{linegray}Emergency Procedures Assistant}
+\fancyhead[R]{\small\color{linegray}Deep Learning --- Mini Project}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+% ---------- TikZ styles ----------
+\tikzset{
+  blk/.style={draw=accent!70,fill=boxgray,rounded corners=2pt,align=center,font=\scriptsize,inner sep=3pt,minimum height=9mm,text width=19mm},
+  lay/.style={draw=accent!70,fill=white,rounded corners=2pt,align=center,font=\scriptsize,inner sep=2.5pt,minimum height=7mm},
+  arr/.style={-{Stealth[length=2mm]},thick,color=accent!80!black},
+  note/.style={font=\scriptsize\itshape,color=black!65,align=center},
+}
+
+\begin{document}
+
+% =====================================================================
+%  TITLE PAGE
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{0.4cm}
+{\large University of Constantine 2 --- Abdelhamid Mehri\par}
+{\normalsize NTIC Faculty --- TLSI Department\par}
+\vspace{0.3cm}
+{\normalsize Master 02\textsuperscript{nd}(SDSI) --- Deep Learning 2026--2027\par}
+\vspace{2.6cm}
+{\color{accent}\rule{\linewidth}{0.8pt}\par}
+\vspace{0.4cm}
+{\LARGE\bfseries Emergency Procedures Assistant\par}
+\vspace{0.25cm}
+{\Large Grounded Question Answering with Calibrated Refusal\par}
+\vspace{0.35cm}
+{\color{accent}\rule{\linewidth}{0.8pt}\par}
+\vspace{0.6cm}
+{\large Technical report --- Mini Project\par}
+\vspace{2.8cm}
+\begin{tabular}{rl}
+\textbf{Students:} & Benabbou Omar, Abdelmouaiz Boucherit \\[3pt]
+\textbf{Supervisor:} & {Dr. Imene BOULEGHLIMAT} \\[3pt]
+\textbf{Academic year:} & 2026--2027 \\[3pt]
+\end{tabular}
+\vfill
+\end{titlepage}
+
+% =====================================================================
+\begin{abstract}
+\noindent We build an assistant that answers questions in English from four emergency-procedure guides (Hawaii DOE, Ogden-Weber Technical College, Lee College, NIH) and refuses when the guides contain no reliable answer. The system is a retrieve-then-read pipeline in PyTorch: a contrastively fine-tuned bi-encoder retriever, an extractive reader with a no-answer score, and a learned abstention rule. On a hand-built, leak-free evaluation set, abstention reduces the share of unanswerable questions answered from 100\% to 0 of 6 on the test split (95\% CI up to 39\%), while answering 22 of 26 answerable questions. A manual review of 48 answers rated 81\% correct and 10\% partially correct. Fine-tuning the small encoders showed no demonstrated gain over the pretrained models; we report this negative result with confidence intervals.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction and problem statement}
+\textbf{Problem.} In an emergency, people need the right instruction quickly and from a trusted source. Institutions publish emergency guides, but they are long PDFs written for one institution. The goal is an assistant that answers questions using four provided guides and, when they contain no reliable answer, \emph{says so instead of inventing one}. The second requirement makes the problem hard: a system that always answers is easy to build, and dangerous when wrong. The four guides also cover the same topics (fire, earthquake, active threat, bomb threat, first aid) with different phone numbers and procedures, so the system must tell the user \emph{which document} an answer comes from.
+
+\textbf{Architecture and justification.} We use a retrieve-then-read pipeline with three learned components: a dense bi-encoder retriever \cite{sbert,dpr}, an extractive reader trained on SQuAD~2.0-style data \cite{squad2}, and an abstention module.
+\begin{itemize}
+\item \emph{Why extractive rather than generative?} A generator can produce fluent text that is not in the guides (hallucination) \cite{rag}, which is unacceptable for emergency advice. An extractive reader can only copy text, so every answer is traceable to a document and a page, and its failures are measurable (wrong span, wrong passage, wrong institution).
+\item \emph{Why dense retrieval?} Users paraphrase (``band to stop bleeding'' vs.\ ``tourniquet''). BM25 \cite{bm25} is kept as the baseline to measure what the neural retriever adds.
+\item \emph{Why small models} (22.7M and 33.2M parameters)? The corpus has 236 passages and 123 labelled questions, which does not justify larger models, and small models run on a CPU in the dashboard.
+\end{itemize}
+
+% =====================================================================
+\section{Dataset and preprocessing}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Source documents (the knowledge base). Each passage keeps its document name and physical PDF page.}
+\label{tab:kb}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Document (institution) and file & Pages & Passages & Avg.\ words \\
+\midrule
+Emergency Procedures Guidelines (Lee College, Texas)\newline{\scriptsize\path{er-procedures-guidelines.pdf}} & 50 & 146 & 94 \\
+Emergency Procedures Guide (Hawaii Dept.\ of Education, schools)\newline{\scriptsize\path{Emergency_Procedures_Guide.pdf}} & 24 & 41 & 101 \\
+Emergency Procedures Guide (Ogden-Weber Technical College)\newline{\scriptsize\path{Emergency-Procedures-Guide.pdf}} & 13 & 28 & 90 \\
+Workplace Emergency Procedures (NIH)\newline{\scriptsize\path{Workplace-Emergency-Procedures.pdf}} & 9 & 21 & 108 \\
+\midrule
+\textbf{Total} (90 pages kept after cleaning) & 96 & \textbf{236} & median 80 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Extraction and cleaning.} PyMuPDF \cite{pymupdf} reads each page. Reading the extracted text showed problems specific to these files; each was handled by a rule and checked by printing samples:
+\begin{itemize}
+\item Bullets, list numbers (``1.'') and role codes (``A/S'') sit on their own lines in two PDFs: they were glued to the next line or dropped.
+\item Table-of-contents pages, repeated headers and footers, URLs, dot leaders, blank form lines and icon glyphs were removed; duplicated pages (Hawaii guide) were dropped.
+\item Headings were detected with rules (short, capitalised, no sentence punctuation, not a list item); generic titles such as ``General Information'' received their parent heading (``Tornado -- General Information'').
+\end{itemize}
+Three silent bugs were found only thanks to automatic checks: a page-number filter deleted the real numbers 911 and 988; a minimum-size filter dropped a phone-number list; and table rows such as ``Campus Security / 801-430-5139'' were mistaken for headings. A check that searches the final passages for known phone numbers caught them.
+
+\textbf{Chunking.} Text was split into sections at headings, then into windows of at most 180 words with 40 words of overlap. The section title is prepended to every passage (it helps retrieval), and sections shorter than 25 words are merged into the next one instead of being deleted. The result is 236 passages (median 80 words, longest 269 tokens, none truncated at the 320-token limit of the encoder).
+
+\textbf{Question-answering dataset.} The PDFs contain no questions, so we built a labelled set:
+\begin{itemize}
+\item \textbf{123 answerable questions}, each with an exact answer span copied from the guides. The gold passages are \emph{all} passages containing that span (found by code, so labels cannot drift if the chunking changes); a verification step rejects missing or overly generic spans.
+\item \textbf{34 unanswerable questions} the assistant must refuse: 11 off-topic (e.g.\ cafeteria menu), 11 plausible but absent emergencies (e.g.\ volcanic eruption) and 12 \emph{near-misses} where the guides cover the topic but not the detail (e.g.\ CPR on an infant). Code checks that none of their key terms occurs in the knowledge base.
+\item \textbf{394 synthetic training pairs} (section-title questions and TF-IDF keyword queries), used for training only and never built from passages that are gold for validation or test.
+\end{itemize}
+Questions whose gold passages overlap are kept in the same split (union-find), and a check confirms that no gold passage is shared between splits (\cref{tab:qa}).
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Question sets. Answerable questions per document: Lee 53, Hawaii 30, Ogden-Weber 22, NIH 18.}
+\label{tab:qa}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Split & Answerable & Unanswerable & Total \\
+\midrule
+Train & 72 & 22 & 94 \\
+Validation & 25 & 6 & 31 \\
+Test & 26 & 6 & 32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{System architecture and workflow}
+\Cref{fig:pipeline} shows the two phases. Offline, the notebooks build the passages and the question set, fine-tune the two models and save them in \texttt{models/}. Online, the dashboard sends each question through institution detection, retrieval, reading and the abstention rule.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=3mm and 3.4mm]
+% offline row
+\node[blk] (pdf) {4 PDF guides\\96 pages};
+\node[blk,right=of pdf] (cln) {Clean + chunk\\236 passages};
+\node[blk,right=of cln] (qa) {Question set\\123 + 34 labelled\\394 synthetic};
+\node[blk,right=of qa] (tr) {Fine-tune\\retriever (InfoNCE)\\+ reader (PyTorch)};
+\node[blk,right=of tr] (cal) {Fit abstention\\rule on\\validation};
+\node[blk,right=of cal,fill=accent!10] (art) {\texttt{models/}\\encoder, reader,\\passage vectors};
+\foreach \x/\y in {pdf/cln,cln/qa,qa/tr,tr/cal,cal/art} \draw[arr] (\x)--(\y);
+% online row
+\node[blk,below=24mm of pdf,fill=white] (q) {User question};
+\node[blk,right=of q,fill=white] (det) {Institution\\detection\\(filter guide)};
+\node[blk,right=of det,fill=white] (ret) {Retriever\\cosine similarity\\top-3 passages};
+\node[blk,right=of ret,fill=white] (rd) {Reader\\answer span\\+ margin $m$};
+\node[blk,right=of rd,fill=white] (gate) {Abstention\\$\sigma(w^{\top}z+b)$\\$\ge$ threshold?};
+\node[blk,right=of gate,fill=okgreen!10,draw=okgreen,yshift=9mm,minimum height=7mm,text width=21mm] (ans) {Answer, evidence,\\document + page};
+\node[blk,right=of gate,fill=refusered!8,draw=refusered,yshift=-9mm,minimum height=7mm,text width=21mm] (ref) {Refusal: ``no\\reliable answer''};
+\foreach \x/\y in {q/det,det/ret,ret/rd,rd/gate} \draw[arr] (\x)--(\y);
+\draw[arr] (gate.east)--++(1.2mm,0)|-(ans.west); \draw[arr] (gate.east)--++(1.2mm,0)|-(ref.west);
+\draw[arr,dashed] (art.south)--++(0,-4mm)-|node[note,pos=0.3,below]{loaded at start-up}(ret.north);
+\node[note,anchor=south west] at ($(pdf.north west)+(0,0.5mm)$) {Offline (notebooks 01--05)};
+\node[note,anchor=north west] at ($(q.south west)+(0,-5mm)$) {Online (Streamlit dashboard, about 0.12\,s per question on a CPU)};
+\end{tikzpicture}
+\caption{Offline training pipeline and online question-answering workflow.}
+\label{fig:pipeline}
+\end{figure}
+
+% =====================================================================
+\section{Architecture and training}
+\subsection{Retriever: bi-encoder}
+The same transformer (all-MiniLM-L6-v2 \cite{minilm,sbert}: 6 layers, hidden size 384, 12 attention heads, feed-forward $384{\to}1536{\to}384$ with GELU, 22.7M parameters) encodes questions and passages (\cref{fig:retriever}). Masked mean pooling and L2 normalisation follow, so a dot product equals the cosine similarity. The PyTorch \cite{paszke2019} \texttt{nn.Module} is written by us; only the pretrained weights come from Hugging Face \cite{hf}. Passage vectors are computed once and stored.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2.8mm]
+\node[lay] (qi) at (0,0.62) {Question tokens $[B,{\le}64]$};
+\node[lay] (pi) at (0,-0.62) {Passage tokens $[B,{\le}320]$};
+\node[lay,minimum height=19mm] (enc) at (3.35,0) {MiniLM encoder\\6 layers, $d=384$\\22.7M params\\[2pt]\textit{shared weights}};
+\node[lay,right=of enc,minimum height=19mm] (pool) {Masked\\mean pooling\\+ L2 norm};
+\node[lay,right=of pool,minimum height=19mm] (vec) {$\mathbf{q},\mathbf{p}\in\mathbb{R}^{384}$\\unit vectors};
+\node[lay,right=of vec,minimum height=19mm] (sim) {$S=\mathbf{q}\mathbf{p}^{\top}/\tau$\\$[B,B]$};
+\node[lay,right=of sim,fill=accent!10,minimum height=19mm] (loss) {InfoNCE\\(train)\\top-3 (use)};
+\draw[arr] (qi.east)--(enc.west|-qi.east); \draw[arr] (pi.east)--(enc.west|-pi.east);
+\foreach \x/\y in {enc/pool,pool/vec,vec/sim,sim/loss} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+\caption{Bi-encoder retriever. $B$ = batch size; at inference the question is compared with all 236 stored passage vectors.}
+\label{fig:retriever}
+\end{figure}
+
+\textbf{Loss.} InfoNCE \cite{infonce}. For a batch of $B$ pairs with unit vectors $\mathbf{q}_i,\mathbf{p}_i$ and $s_{ij}=\mathbf{q}_i^{\top}\mathbf{p}_j$,
+\begin{equation}
+\mathcal{L}_{q\to p} = -\frac{1}{B}\sum_{i=1}^{B}\log\frac{\exp(s_{ii}/\tau)}{\sum_{j}\exp(s_{ij}/\tau)},\qquad \tau=0.05,
+\end{equation}
+and the passage-to-question direction is added and averaged. Every other passage of the batch is a free negative; BM25 \emph{hard negatives} (high-ranking passages that do not answer the question) were added as extra columns in one configuration. \textbf{False-negative protection:} batches contain unique positive passages, and any candidate that is gold for another question of the batch is masked out of the softmax; otherwise the loss would punish the model for being right. \textbf{Ablation:} A synthetic pairs only; B manual pairs only (72); C manual + synthetic; D = C + hard negatives.
+
+\subsection{Reader: extractive span model}
+\path{deepset/minilm-uncased-squad2} (12 layers, hidden size 384, GELU, 33.2M parameters), already trained on SQuAD~2.0 \cite{squad2}, reads \texttt{[CLS]} question \texttt{[SEP]} passage \texttt{[SEP]} (\cref{fig:reader}). A linear head ($384{\to}2$) gives a start logit $\ell^s_t$ and an end logit $\ell^e_t$ for every token $t$. The answer is the best span $(a,b)$ inside the passage (at most 40 tokens), and the \emph{no-answer score} is the logit pair at \texttt{[CLS]}, giving the \textbf{margin}
+\begin{equation}
+m=\max_{a\le b}\big(\ell^s_a+\ell^e_b\big)-\big(\ell^s_0+\ell^e_0\big).
+\end{equation}
+Offset mappings convert token spans back to characters, so the answer is copied verbatim; passages longer than the window (384 tokens) are read in overlapping windows (stride 128).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2.8mm]
+\node[lay] (in) {\texttt{[CLS]} question \texttt{[SEP]}\\passage \texttt{[SEP]}\\$[B,{\le}384]$};
+\node[lay,right=of in,minimum height=14mm] (enc) {MiniLM encoder\\12 layers, $d=384$\\33.2M params};
+\node[lay,right=of enc,minimum height=14mm] (head) {Linear\\$384\to2$};
+\node[lay,right=of head,yshift=4mm] (sp) {start / end logits\\$\ell^s_t,\ \ell^e_t$};
+\node[lay,right=of head,yshift=-5mm] (na) {no-answer score\\$\ell^s_0+\ell^e_0$ at \texttt{[CLS]}};
+\node[lay,right=11mm of head,xshift=27mm,fill=accent!10,minimum height=14mm] (out) {Answer span\\+ margin $m$};
+\foreach \x/\y in {in/enc,enc/head} \draw[arr] (\x)--(\y);
+\draw[arr] (head.east)--(sp.west); \draw[arr] (head.east)--(na.west);
+\draw[arr] (sp.east)--(out.west|-sp.east); \draw[arr] (na.east)--(out.west|-na.east);
+\end{tikzpicture}
+\caption{Extractive reader. The span is copied from the passage; the margin $m$ feeds the abstention rule.}
+\label{fig:reader}
+\end{figure}
+
+\textbf{Training data (166 examples).} The 72 answerable training questions, 22 unanswerable ones, and \textbf{72 distractor negatives}: each answerable question paired with a BM25 passage that does \emph{not} contain the answer, labelled ``no answer''. This teaches the situation met at inference time, when the retriever returns wrong passages.
+
+\subsection{Abstention module}
+Two numbers describe how trustworthy an answer is: the retrieval score of the best passage and the reader margin of the best candidate, stacked as $z$. Four rules were compared: \emph{none} (always answer), a threshold on the retrieval score, a threshold on the margin, and \emph{combined}: a logistic regression $P(\text{answerable})=\sigma(w^{\top}z+b)$ on the two standardised features (class-balanced, L2-regularised, fitted with L-BFGS in PyTorch). Thresholds maximise the system score (\cref{sec:metrics}) on validation, taking the middle of the best plateau. The deployed rule was refitted on validation\,+\,test once the evaluation was finished (weights 1.17 for retrieval, 1.45 for margin, bias 1.23, threshold 0.08).
+
+\subsection{Training configuration}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Training configuration, as implemented in Notebooks 3 and 4. Both models were trained on a CPU with seed 42, using AdamW \cite{adamw}.}
+\label{tab:hyper}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}XX@{}}
+\toprule
+Setting & Retriever (bi-encoder) & Reader (span extraction) \\
+\midrule
+Initialisation & \code{sentence-transformers/all-MiniLM-L6-v2} & \code{deepset/minilm-uncased-squad2} \\
+Training data & 72 manual + 394 synthetic pairs (config.\ C) & 166 examples (72 answerable, 22 unanswerable, 72 distractors) \\
+Loss & symmetric InfoNCE, $\tau=0.05$ & cross-entropy on start + cross-entropy on end \\
+Optimiser, learning rate & AdamW, $2\times10^{-5}$, weight decay 0.01 & AdamW, $3\times10^{-5}$, weight decay 0.01 \\
+Schedule, clipping & 10\% linear warm-up, then linear decay; norm 1.0 & 10\% linear warm-up, then linear decay; norm 1.0 \\
+Batch size, epochs & 16, 5 (best epoch 4) & 8, 4 (best epoch 1) \\
+Maximum length & 64 (question), 320 (passage) tokens & 384 tokens, stride 128 \\
+Model selection & best validation MRR (epoch 0 = pretrained is a candidate) & best validation score (epoch 0 = zero-shot is a candidate) \\
+Training loss (first $\to$ last epoch) & 0.380 $\to$ 0.065 & 1.661 $\to$ 0.721 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Evaluation protocol and metrics}
+\label{sec:metrics}
+Every epoch, threshold and configuration was chosen on \textbf{validation}; the test set is only reported. For a question $q_i$ let $r_i$ be the rank of its first gold passage. Over $n$ questions,
+\begin{equation}
+\text{Recall@}k=\frac{1}{n}\sum_{i=1}^{n}\mathbb{1}[r_i\le k],\qquad
+\text{MRR}=\frac{1}{n}\sum_{i=1}^{n}\frac{1}{r_i},
+\end{equation}
+\begin{equation}
+\text{System}=\frac{1}{n}\sum_{i=1}^{n}\begin{cases}\text{F1}_i\cdot\mathbb{1}[\text{answered}] & \text{answerable}\\ \mathbb{1}[\text{refused}] & \text{unanswerable}\end{cases}
+\end{equation}
+\begin{itemize}
+\item \emph{Reader:} token-level F1 and exact match (EM) against the gold span. Our gold spans are short phrases, so F1 is fairer than EM.
+\item \emph{Abstention:} AUROC of the confidence signal, the \textbf{false-answer rate} (unanswerable questions answered anyway) and the share of answerable questions answered.
+\item \emph{Uncertainty:} validation and test are small (about 26 answerable and 6 unanswerable questions each), so proportions come with 95\% Wilson intervals \cite{wilson} and system differences with paired bootstrap intervals \cite{efron}.
+\end{itemize}
+
+% =====================================================================
+\section{Results}
+\begin{table}[h]
+\centering\small
+\caption{Retrieval on answerable questions (selected on validation MRR). Configuration A kept epoch 0, so its row equals the pretrained model; C and D tie on validation MRR and C was kept. Test Recall@1 with 95\% Wilson intervals: BM25 0.58 [0.39, 0.74], pretrained 0.69 [0.50, 0.83], C 0.62 [0.43, 0.78].}
+\label{tab:ret}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & Val R@1 & Val MRR & Test R@1 & Test R@3 & Test MRR \\
+\midrule
+BM25 baseline & 0.68 & 0.773 & 0.577 & 0.885 & 0.743 \\
+Pretrained, zero-shot & 0.64 & 0.735 & \textbf{0.692} & 0.962 & \textbf{0.830} \\
+A: synthetic only & 0.64 & 0.735 & \textbf{0.692} & 0.962 & \textbf{0.830} \\
+B: manual only & 0.68 & 0.762 & 0.654 & 0.962 & 0.792 \\
+C: manual + synthetic (selected) & \textbf{0.72} & \textbf{0.799} & 0.615 & \textbf{1.000} & 0.788 \\
+D: C + hard negatives & \textbf{0.72} & \textbf{0.799} & 0.615 & 0.962 & 0.777 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Reader in isolation (gold passage given). ``Overall'' = F1 for answerable questions and 1 for a correct refusal; F1 and EM are over answerable questions.}
+\label{tab:reader}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Reader & Val overall & Test overall & Test F1 & Test EM & Test refusal acc. \\
+\midrule
+Zero-shot SQuAD 2.0 & 0.605 & \textbf{0.802} & \textbf{0.756} & \textbf{0.500} & 1.00 \\
+Fine-tuned (best epoch = 1) & \textbf{0.752} & 0.755 & 0.699 & 0.423 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Full pipeline on the test split (dense retriever + fine-tuned reader); rule parameters fitted on validation only.}
+\label{tab:pipe}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Abstention rule & System score & Answerable answered & F1 when answered & False answers \\
+\midrule
+None (always answer) & 0.521 & 100\% & 0.641 & 6/6 (100\%) \\
+Retrieval score only & \textbf{0.646} & 100\% & 0.641 & 2/6 (33\%) \\
+Reader margin only & 0.632 & 77\% & \textbf{0.711} & \textbf{0/6} (0\%) \\
+\textbf{Combined (final)} & \textbf{0.646} & 85\% (22/26) & 0.667 & \textbf{0/6}, CI [0, 39]\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=4pt, bar width=17pt, width=0.86\linewidth, height=4.9cm,
+  ymin=0, ymax=1.18, ytick={0,0.25,0.5,0.75,1}, yticklabels={0\%,25\%,50\%,75\%,100\%},
+  symbolic x coords={none,ret,mar,comb}, xtick=data,
+  xticklabels={Always answer, Retrieval score, Reader margin, Combined (final)},
+  tick label style={font=\small}, axis line style={linegray}, tick style={linegray},
+  ymajorgrids, grid style={linegray!35}, axis x line*=bottom, axis y line*=left,
+  enlarge x limits=0.15,
+  nodes near coords={\pgfmathprintnumber[fixed,precision=0]{\pgfplotspointmeta}\%},
+  point meta=y*100, nodes near coords style={font=\scriptsize,color=black},
+  legend style={font=\small,draw=none,at={(0.5,1.03)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=8pt}},
+  legend image code/.code={\draw[#1,draw=none] (0cm,-0.1cm) rectangle (0.3cm,0.12cm);},
+]
+\addplot[fill=seriesA,draw=white,line width=1pt] coordinates {(none,1.0) (ret,1.0) (mar,0.769) (comb,0.846)};
+\addplot[fill=seriesB,draw=white,line width=1pt] coordinates {(none,1.0) (ret,0.333) (mar,0.0) (comb,0.0)};
+\legend{Answerable questions answered, Unanswerable questions answered (false answers)}
+\end{axis}
+\end{tikzpicture}
+\caption{The abstention trade-off on the test split: the combined rule removes every false answer while still answering 85\% of answerable questions.}
+\label{fig:abst}
+\end{figure}
+
+\noindent Repeated stratified 5-fold cross-validation on validation\,+\,test pooled (to reduce the noise of such small sets) gives system scores of 0.517 (none), 0.607 (retrieval), 0.620 (margin) and 0.660 (combined). The AUROC for answerable versus unanswerable questions on validation\,+\,test is 0.936 (retrieval score), 0.959 (reader margin) and 0.980 (combined; fitted on validation, hence slightly optimistic).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_val_vs_test.png}
+\caption{Validation versus test for every system (left: retrieval MRR; middle: reader; right: pipeline system score). Lines cross almost everywhere: most differences are within the noise of such small sets.}
+\label{fig:valtest}
+\end{figure}
+
+% =====================================================================
+\section{Critical analysis}
+\textbf{Fine-tuning did not demonstrably improve retrieval.} On validation, fine-tuning raised MRR from 0.735 to 0.799, but on test the pretrained encoder was better (0.830 vs.\ 0.788; Recall@1 0.69 vs.\ 0.62, a difference of two questions). The training loss fell from 0.38 to 0.06 while the validation gain stayed small, which suggests overfitting to 72 manual questions plus template-like synthetic pairs. Synthetic pairs alone never beat the pretrained model (validation MRR at most 0.695), probably because their wording (section titles, keyword lists) differs from real questions. Hard negatives brought no gain (validation MRR 0.799 in both; test 0.777 vs.\ 0.788) and took $2.2\times$ the training time (1013\,s vs.\ 454\,s on a CPU). The configuration selected on validation (C) is therefore not better than the pretrained encoder on test, which shows how noisy model selection is on a 25-question validation set; a corpus of 236 plain-language passages is probably already well separated by the pretrained encoder. Dense retrieval beat BM25 on test (MRR 0.83 vs.\ 0.74) but not on validation (0.735 vs.\ 0.773). The paired bootstrap confirms both points: on test, pretrained minus BM25 is $+0.09$ MRR [$-0.07$, $+0.24$] and fine-tuned minus pretrained is $-0.04$ [$-0.16$, $+0.07$]; neither difference is demonstrated.
+
+\textbf{The reader shows the same pattern.} Fine-tuning improved the validation score (0.605 to 0.752) but not the test score (0.802 to 0.755), and only the first epoch helped: with 166 examples the model overfits quickly. In the pipeline, the fine-tuned reader gave a higher F1 when answering than the zero-shot one (0.64 vs.\ 0.56 with the same dense retriever and no abstention).
+
+\textbf{Abstention is the clearest effect.} Always answering gives a false-answer rate of 100\%. The combined rule brings it to 0 of 6 on test while still answering 22 of 26 answerable questions (\cref{fig:abst}; the six refusals flip in the same direction on the same questions: exact McNemar $p=0.03$). The \emph{overall} system score rises from 0.52 to 0.65, but its paired-bootstrap interval [$-0.04$, $+0.29$] still includes 0 (\cref{fig:boot}), because the refused answerable questions cost points. With six unanswerable test questions, ``0 errors'' is compatible with a true rate of up to 39\%; the three rules are not distinguishable on test (0.646, 0.632, 0.646), although cross-validation favours the combined rule (0.660); and the retrieval score alone lets 33\% of unanswerable questions through, so the reader's no-answer signal carries most of the information.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig2_bootstrap_differences.png}
+\caption{Paired bootstrap (5000 resamples, 95\%) of system-score differences on the 32 test questions. No interval clearly excludes 0: abstention versus always answering gains $+0.12$ [$-0.04$, $+0.29$]; the fine-tuned versus zero-shot retriever gains $+0.06$ [$0.00$, $+0.13$], at the edge.}
+\label{fig:boot}
+\end{figure}
+
+\textbf{Where the pipeline fails.} The answers marked wrong by F1 fall into categories that matter for interpretation (\cref{tab:tax}):
+\begin{itemize}
+\item \emph{Wrong institution (a real error).} ``Phone number of Campus Security at the Liberty Center'' returned 801-430-5139, the Ogden-Weber number; the Lee College number is 832.556.5781.
+\item \emph{Right passage, wrong span.} ``What does natural gas smell like?'' returned ``colorless and odorless'' instead of ``rotten eggs''.
+\item \emph{Span too long or too short (often acceptable to a human).} For heat stroke the reader returned ``use cold, wet cloths, ice packs\dots'' while our gold span is ``Cool them fast''. Automatic F1 against one short gold span therefore \emph{underestimates} answer quality, which is why a manual review was added.
+\item \emph{Over-caution.} Four answerable test questions were refused, including the McNair Center security number and the Gymnasium AED location, both stored in tables, which are hard for a reader trained on running text.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\caption{Error taxonomy over 51 answerable and 12 unanswerable validation + test questions: most errors are span errors on the right passage, not retrieval errors. The deployed rule was refitted on validation\,+\,test, so its refusal counts are in-sample.}
+\label{tab:tax}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Outcome (final system, deployed rule) & Count & Share \\
+\midrule
+Answerable: correct (F1 $\ge$ 0.5) & 35 & 69\% \\
+Answerable: right passage, wrong span & 7 & 14\% \\
+Answerable: right passage, span too long or too short & 3 & 6\% \\
+Answerable: refused (over-caution) & 3 & 6\% \\
+Answerable: wrong institution & 2 & 4\% \\
+Answerable: wrong passage, same guide & 1 & 2\% \\
+\midrule
+Unanswerable: correct refusal & 11 & 92\% \\
+Unanswerable: false answer (``CPR on a baby'' answered from the choking passage) & 1 & 8\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Manual review.} Because automatic F1 compares each answer with one short gold span, we also judged 48 answered questions by hand (a random sample of 60 validation and test questions, of which the system answered 48: 47 answerable and 1 unanswerable). An answer was \emph{correct} if a reader following it would do the right thing, \emph{partially} correct if the idea was right but incomplete or mixed with unrelated text, and \emph{wrong} otherwise (including any answer to an unanswerable question). Result: \textbf{39 correct (81\%, 95\% CI [68, 90]\%), 5 partially (10\%) and 4 wrong (8\%, CI [3, 20]\%)}; counting a partial answer as half, accuracy is 0.86. Three of the four wrong answers come from the Lee College guide, the largest one; the fourth is the wrong-institution phone number above. Humans accepted (correct or partially) 44 of the 47 answerable answers, whereas automatic F1 $\ge$ 0.5 accepted only 34, which confirms that automatic F1 underestimates answer quality.
+
+% =====================================================================
+\section{Example of a complete interaction}
+\begin{tcolorbox}[colback=boxgray,colframe=accent!60,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\small]
+\textbf{Question:} \emph{What is the recommended compression rate for hands-only CPR?}\\
+\textbf{Decision:} \textcolor{okgreen}{\textbf{answered}} \quad confidence score 0.99 (above the threshold)\\
+\textbf{Answer:} \textbf{100--120 compressions per minute}\\
+\textbf{Evidence:} ``\dots push hard and fast in the center of the chest, at a rate of 100--120 compressions per minute.''\\
+\textbf{Source:} Lee College --- PDF page 6 --- section \emph{Hands-Only CPR} --- retrieval score 0.701\\
+\textbf{Other passages shown:} Lee College p.\,10 \emph{Choking} (retrieval score 0.312).
+\tcblower
+\textbf{Question:} \emph{How do I evacuate during a volcanic eruption?}\quad \textbf{Decision:} \textcolor{refusered}{\textbf{refused}}\\
+\textbf{Question:} \emph{When does the bookstore open?}\quad \textbf{Decision:} \textcolor{refusered}{\textbf{refused}}\\
+Response in both cases: ``I couldn't find a reliable answer to this question in the available documents.''
+\end{tcolorbox}
+
+\textbf{Demonstration dashboard.} A Streamlit dashboard (\code{app.py}) runs the same pipeline as the evaluation code. It shows the answer with its evidence sentence, document and page; the cited page of the original PDF with the answer highlighted (the highlight was found for all 123 gold answers); a refusal with the closest passage; a document selector and a ``compare all four documents'' mode; a strictness slider; and an evaluation tab that runs the labelled questions and lists every prediction. A simpler test page (\code{simple_app.py}) shows the answer and the retrieved passages. It answers in about 118\,ms per question on a CPU (median 117\,ms).
+\IfFileExists{figures/dashboard.png}{%
+\begin{figure}[h]
+\centering
+\fcolorbox{linegray}{white}{\includegraphics[width=0.78\linewidth]{figures/dashboard.png}}
+\caption{The dashboard answering a question with its source page and the retrieved passages.}
+\label{fig:dash}
+\end{figure}}{}
+
+% =====================================================================
+\section{What is original in this solution}
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Refusal is trained and measured, not assumed.} The reader is trained with distractor passages labelled ``no answer'', and the abstention rule combines two signals and is evaluated on three kinds of unanswerable questions (off-topic, absent emergency, near-miss) with an explicit false-answer rate.
+\item \textbf{Institution-aware answering.} The four guides disagree on numbers and procedures, so the pipeline detects an institution named in the question and searches only that guide, offers a document selector, and has a ``compare all documents'' mode returning one answer per guide. The detector agreed with the gold document on all 44 questions that name an institution; on those questions the filter removed every wrong-institution answer (3 $\to$ 0) and put the gold passage first more often (0.80 $\to$ 0.89); the F1 gain is small and not demonstrated ($+0.02$ [$-0.04$, $+0.09$]).
+\item \textbf{Labels that verify themselves.} Gold passages come from exact answer spans, unanswerable questions are checked against the knowledge base, splits are checked for leakage, and sanity checks caught three silent cleaning bugs.
+\item \textbf{Honest statistics.} Wilson and paired-bootstrap intervals, a validation-versus-test comparison, and negative results (no demonstrated gain from fine-tuning) are reported instead of single numbers.
+\item \textbf{A verifiable demo.} Every answer can be checked against the highlighted page of the original PDF in one click.
+\end{enumerate}
+
+% =====================================================================
+\section{Limitations and conclusion}
+\begin{itemize}
+\item \textbf{Small evaluation sets.} About 30 questions per split, written while reading the guides, so their wording overlaps with the text and flatters keyword search.
+\item \textbf{Selection and calibration.} Models and thresholds were selected on a 25-question validation set; the deployed threshold was refitted on validation\,+\,test; the confidence value is a ranking score, not a calibrated probability.
+\item \textbf{Extractive reading.} The reader cannot combine two passages or answer in its own words, and facts stored in tables are harder to extract.
+\item \textbf{Scope and safety.} Only four US documents, with institution-specific numbers; the system was not tested with real users and must not replace official emergency guidance.
+\end{itemize}
+\textbf{Conclusion.} A retrieve-then-read system with an explicit abstention module answers most questions about the guides with a traceable source (81\% of reviewed answers correct, 10\% partially) and refuses questions the guides cannot answer. The clearest result is that abstention removes invented answers to unanswerable questions; its gain in overall system score is not established on 32 test questions. Fine-tuning small encoders on a few dozen questions showed no measurable gain over the pretrained models, and the main practical risk is mixing up institutions, which the document filter addresses. Future work: more independent questions, better handling of tables, and a re-ranker. All code, data, notebooks and the dashboard are in the submitted archive (see \code{README.md}).
+
+
+\end{document}

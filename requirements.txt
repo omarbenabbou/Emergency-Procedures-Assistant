@@ -1,0 +1,11 @@
+pymupdf
+rank-bm25
+pandas
+numpy
+matplotlib
+jupyter
+ipykernel
+tqdm
+torch
+transformers
+streamlit

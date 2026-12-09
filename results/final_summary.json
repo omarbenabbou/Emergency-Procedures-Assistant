@@ -1,0 +1,185 @@
+{
+  "selected_retriever_config": "C: manual + synthetic",
+  "final_system": {
+    "retriever": "Dense",
+    "reader": "fine-tuned",
+    "strategy": "combined"
+  },
+  "n": {
+    "answerable": {
+      "train": 72,
+      "val": 25,
+      "test": 26
+    },
+    "unanswerable": {
+      "train": 22,
+      "val": 6,
+      "test": 6
+    }
+  },
+  "retrieval_recomputed": [
+    {
+      "system": "BM25",
+      "val R@1": 0.68,
+      "test R@1": 0.577,
+      "val R@3": 0.84,
+      "test R@3": 0.885,
+      "val MRR": 0.773,
+      "test MRR": 0.743
+    },
+    {
+      "system": "Dense (selected, fine-tuned)",
+      "val R@1": 0.72,
+      "test R@1": 0.615,
+      "val R@3": 0.88,
+      "test R@3": 1.0,
+      "val MRR": 0.799,
+      "test MRR": 0.788
+    },
+    {
+      "system": "Dense (pretrained, zero-shot)",
+      "val R@1": 0.64,
+      "test R@1": 0.692,
+      "val R@3": 0.8,
+      "test R@3": 0.962,
+      "val MRR": 0.735,
+      "test MRR": 0.83
+    }
+  ],
+  "paired_bootstrap_pipeline": [
+    {
+      "comparison": "[abstention] combined minus none  (final system)",
+      "diff": 0.124,
+      "lo": -0.042,
+      "hi": 0.291,
+      "P(diff>0)": 0.923
+    },
+    {
+      "comparison": "[abstention] combined minus retrieval  (final system)",
+      "diff": -0.001,
+      "lo": -0.115,
+      "hi": 0.124,
+      "P(diff>0)": 0.438
+    },
+    {
+      "comparison": "[abstention] combined minus margin  (final system)",
+      "diff": 0.014,
+      "lo": 0.0,
+      "hi": 0.042,
+      "P(diff>0)": 0.636
+    },
+    {
+      "comparison": "[system] FINAL minus BM25 + reader(fine-tuned)  (combined abstention)",
+      "diff": 0.049,
+      "lo": -0.062,
+      "hi": 0.167,
+      "P(diff>0)": 0.808
+    },
+    {
+      "comparison": "[system] FINAL minus dense(selected) + reader(zero-shot)  (combined abstention)",
+      "diff": 0.001,
+      "lo": -0.109,
+      "hi": 0.109,
+      "P(diff>0)": 0.506
+    },
+    {
+      "comparison": "[system] FINAL minus dense(zero-shot) + reader(fine-tuned)  (combined abstention)",
+      "diff": 0.056,
+      "lo": 0.0,
+      "hi": 0.132,
+      "P(diff>0)": 0.957
+    }
+  ],
+  "paired_bootstrap_retrieval_MRR": [
+    {
+      "comparison": "Dense (selected, fine-tuned)  minus  BM25",
+      "scope": "test only",
+      "n": 26,
+      "diff": 0.046,
+      "lo": -0.123,
+      "hi": 0.218,
+      "P(diff>0)": 0.708
+    },
+    {
+      "comparison": "Dense (selected, fine-tuned)  minus  BM25",
+      "scope": "val+test pooled*",
+      "n": 51,
+      "diff": 0.036,
+      "lo": -0.082,
+      "hi": 0.156,
+      "P(diff>0)": 0.736
+    },
+    {
+      "comparison": "Dense (pretrained, zero-shot)  minus  BM25",
+      "scope": "test only",
+      "n": 26,
+      "diff": 0.087,
+      "lo": -0.065,
+      "hi": 0.24,
+      "P(diff>0)": 0.86
+    },
+    {
+      "comparison": "Dense (pretrained, zero-shot)  minus  BM25",
+      "scope": "val+test pooled*",
+      "n": 51,
+      "diff": 0.026,
+      "lo": -0.083,
+      "hi": 0.134,
+      "P(diff>0)": 0.697
+    },
+    {
+      "comparison": "Dense (selected, fine-tuned)  minus  Dense (pretrained, zero-shot)",
+      "scope": "test only",
+      "n": 26,
+      "diff": -0.042,
+      "lo": -0.157,
+      "hi": 0.071,
+      "P(diff>0)": 0.249
+    },
+    {
+      "comparison": "Dense (selected, fine-tuned)  minus  Dense (pretrained, zero-shot)",
+      "scope": "val+test pooled*",
+      "n": 51,
+      "diff": 0.01,
+      "lo": -0.068,
+      "hi": 0.085,
+      "P(diff>0)": 0.611
+    }
+  ],
+  "error_taxonomy": {
+    "correct (F1>=0.5)": 35,
+    "correct refusal (unanswerable)": 11,
+    "right passage, wrong span": 7,
+    "right passage, span too long/short": 3,
+    "refused (over-caution)": 3,
+    "wrong institution": 2,
+    "wrong passage, same guide": 1,
+    "false answer (unanswerable)": 1
+  },
+  "institution_filter": [
+    {
+      "index": "top-1 passage is gold",
+      "without filter": 0.795,
+      "with institution filter": 0.886
+    },
+    {
+      "index": "gold in top-3",
+      "without filter": 0.955,
+      "with institution filter": 0.955
+    },
+    {
+      "index": "mean F1 of best answer",
+      "without filter": 0.767,
+      "with institution filter": 0.791
+    },
+    {
+      "index": "answer from WRONG institution (count)",
+      "without filter": 3.0,
+      "with institution filter": 0.0
+    }
+  ],
+  "latency_ms": {
+    "mean": 117.81339153349109,
+    "median": 117.09311049889948
+  }
+}

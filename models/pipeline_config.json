@@ -1,0 +1,32 @@
+{
+  "retriever": "Dense",
+  "retriever_dir": "models/retriever",
+  "reader": "fine-tuned",
+  "reader_dir": "models/reader",
+  "topk": 3,
+  "max_len": 384,
+  "stride": 128,
+  "max_answer_tokens": 40,
+  "strategy": "combined",
+  "refusal_message": "I couldn't find a reliable answer to this question in the available documents.",
+  "smoke_test": false,
+  "abstention_params": {
+    "kind": "combined",
+    "thr": 0.0822220714690654,
+    "lr": {
+      "mu": [
+        0.48461559746000504,
+        5.401563939948876
+      ],
+      "sd": [
+        0.13234884543316652,
+        6.783321161154676
+      ],
+      "w": [
+        1.1741808652877808,
+        1.4501872062683105
+      ],
+      "b": 1.2265571355819702
+    }
+  }
+}

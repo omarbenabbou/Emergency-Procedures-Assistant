@@ -1,0 +1,61 @@
+{
+  "retrieval": {
+    "train": {
+      "Recall@1": 0.819,
+      "Recall@3": 0.944,
+      "Recall@5": 0.972,
+      "Recall@10": 0.986,
+      "MRR": 0.886,
+      "n": 72
+    },
+    "val": {
+      "Recall@1": 0.68,
+      "Recall@3": 0.84,
+      "Recall@5": 0.88,
+      "Recall@10": 0.92,
+      "MRR": 0.773,
+      "n": 25
+    },
+    "test": {
+      "Recall@1": 0.577,
+      "Recall@3": 0.885,
+      "Recall@5": 1.0,
+      "Recall@10": 1.0,
+      "MRR": 0.743,
+      "n": 26
+    }
+  },
+  "abstention": {
+    "AUROC_val": 1.0,
+    "AUROC_test": 0.955,
+    "threshold_from_val": 6.48,
+    "balanced_acc_val": 1.0,
+    "balanced_acc_test": 0.878
+  },
+  "abstention_pooled": [
+    {
+      "unanswerable type": "off-topic",
+      "n": 11,
+      "median top BM25 score": 3.87,
+      "AUROC vs all answerable": 0.992
+    },
+    {
+      "unanswerable type": "absent-emergency",
+      "n": 11,
+      "median top BM25 score": 4.64,
+      "AUROC vs all answerable": 0.949
+    },
+    {
+      "unanswerable type": "near-miss",
+      "n": 12,
+      "median top BM25 score": 6.07,
+      "AUROC vs all answerable": 0.932
+    },
+    {
+      "unanswerable type": "ALL",
+      "n": 34,
+      "median top BM25 score": 5.07,
+      "AUROC vs all answerable": 0.957
+    }
+  ]
+}
